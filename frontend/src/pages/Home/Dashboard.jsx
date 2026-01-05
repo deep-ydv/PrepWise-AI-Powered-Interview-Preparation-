@@ -16,62 +16,32 @@ const userData = {
     "https://api.dicebear.com/7.x/adventurer/svg?seed=John",
 };
 
-const interviewSets = [
-  {
-    short: "FD",
-    role: "Frontend Developer",
-    stack: "React, JavaScript, CSS",
-    experience: "2 Years",
-    qna: 10,
-    lastUpdated: "25th Oct 2025",
-    goal: "Preparing for product-based interviews",
-    color: "from-green-100 to-green-50",
-  },
-  {
-    short: "BE",
-    role: "Backend Developer",
-    stack: "Node.js, Express, MongoDB",
-    experience: "3 Years",
-    qna: 15,
-    lastUpdated: "24th Oct 2025",
-    goal: "Focus on API design and scaling",
-    color: "from-amber-100 to-yellow-50",
-  },
-  {
-    short: "DA",
-    role: "Data Analyst",
-    stack: "SQL, Excel, Power BI",
-    experience: "1 Year",
-    qna: 8,
-    lastUpdated: "20th Oct 2025",
-    goal: "Targeting finance-based roles",
-    color: "from-blue-100 to-indigo-50",
-  },
-];
+
 const gradientColors = [
-  "from-green-100 to-green-50",
-  "from-blue-100 to-blue-50",
-  "from-pink-100 to-pink-50",
-  "from-purple-100 to-purple-50",
-  "from-yellow-100 to-yellow-50",
-  "from-indigo-100 to-indigo-50",
-  "from-red-100 to-red-50",
-  "from-teal-100 to-teal-50",
-  "from-cyan-100 to-cyan-50",
-  "from-orange-100 to-orange-50",
-  "from-lime-100 to-lime-50",
-  "from-emerald-100 to-emerald-50",
-  "from-rose-100 to-rose-50",
-  "from-sky-100 to-sky-50",
-  "from-violet-100 to-violet-50",
-  "from-amber-100 to-amber-50",
-  "from-fuchsia-100 to-fuchsia-50",
-  "from-stone-100 to-stone-50",
-  "from-slate-100 to-slate-50",
-  "from-zinc-100 to-zinc-50",
+  "from-green-200 to-green-100",
+  "from-blue-200 to-blue-100",
+  "from-pink-200 to-pink-100",
+  "from-purple-200 to-purple-100",
+  "from-yellow-200 to-yellow-100",
+  "from-indigo-200 to-indigo-100",
+  "from-red-200 to-red-100",
+  "from-teal-200 to-teal-100",
+  "from-cyan-200 to-cyan-100",
+  "from-orange-200 to-orange-100",
+  "from-lime-200 to-lime-100",
+  "from-emerald-200 to-emerald-100",
+  "from-rose-200 to-rose-100",
+  "from-sky-200 to-sky-100",
+  "from-violet-200 to-violet-100",
+  "from-amber-200 to-amber-100",
+  "from-fuchsia-200 to-fuchsia-100",
+  "from-stone-200 to-stone-100",
+  "from-slate-200 to-slate-100",
+  "from-zinc-200 to-zinc-100",
 ];
 
 const Dashboard = () => {
+  const [onClose,setOnClose]=useState(false);
   const {user,setUser}=useContext(UserContext);
   const {geminiData,responseLoading,isAdd,setIsAdd}=useContext(InterviewContext);
   const navigate=useNavigate();
@@ -183,11 +153,11 @@ const Dashboard = () => {
               </div>
             </div>
 
-            <div className="flex justify-between text-xs text-gray-600 mb-2">
+            <div className="flex justify-between text-xs text-black mb-2">
               <span>Experience: {item.experience} Year</span>
-              <span>{item.qna}10 Q&A</span>
+              <span>{item.questionAnswers.length} Q&A</span>
             </div>
-            <p className="text-xs text-gray-400 mb-2">
+            <p className="text-xs text-gray-800 mb-2">
               Last Updated: {formatDate(item.createdAt)}
             </p>
 
@@ -201,7 +171,7 @@ const Dashboard = () => {
         <Plus size={18} />
         Add New
       </button>
-      {isAdd && <InterviewJourneyModal/>}
+      {isAdd && <InterviewJourneyModal onClose={onClose}/>}
       {}
     </div>
   );

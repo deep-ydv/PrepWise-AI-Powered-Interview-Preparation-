@@ -62,7 +62,7 @@ app.post('/response',async(req,res)=>{
     res.json({message:"Something Went Wrong"});
   }
 })
-
+// app.use("/api/geminiresponse",geminiResponseRoutes)
 app.use("/api/learningcards",learningCardRoutes)
 
 app.listen(8000, () => {

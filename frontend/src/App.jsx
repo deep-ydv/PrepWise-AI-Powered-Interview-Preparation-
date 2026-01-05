@@ -10,6 +10,7 @@ import UserProvider from './context/userContext'
 import AllQA from './components/cards/AllQA'
 import LearningCard from './components/cards/LearningCard'
 import NotFound from './pages/Other/NotFound'
+import FinalOutput from './components/cards/FinalOutput'
 
 const App = () => {
   
@@ -24,7 +25,8 @@ const App = () => {
           <Route path='/dashboard' element={<Dashboard/>}/>
           <Route path='/gemini' element={<GeminiResponse/>}/>
           <Route path='/allqa' element={<AllQA/>}/>
-          <Route path='learningcard/:id' element={<LearningCard/>}/>
+          <Route path='learningcard/:id' element={<FinalOutput/>}/>
+          
           <Route path='*' element={<NotFound/>}/>
 
         </Routes>

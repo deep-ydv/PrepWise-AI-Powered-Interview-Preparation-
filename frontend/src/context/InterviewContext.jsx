@@ -7,6 +7,7 @@ const InterviewProvider = ({children}) => {
   const [geminiData,setGeminiData]=useState(false);
   const [isAdd,setIsAdd]=useState(false);
   const [allQAData,setAllQAData]=useState([]);
+  const [learningCardID,setLearningCardID]=useState("");
 
 const [formData, setFormData] = useState({
   role:"Frontend",
@@ -22,7 +23,7 @@ console.log("Inside Context", formData);
 console.log("responseLoading",responseLoading);
 },[formData,responseLoading])
   return (
-    <InterviewContext.Provider value={{allQAData,setAllQAData,isAdd,setIsAdd,formData,setFormData,responseLoading,setResponseLoading,setGeminiData,geminiData}}>
+    <InterviewContext.Provider value={{allQAData,setAllQAData,isAdd,setIsAdd,formData,setFormData,responseLoading,setResponseLoading,setGeminiData,geminiData,learningCardID,setLearningCardID}}>
       {children}
     </InterviewContext.Provider>
   )
